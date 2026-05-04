@@ -1,0 +1,24 @@
+[Unit]
+Description=TheLinuxers SSH TUI
+After=network.target
+
+[Service]
+Type=simple
+User=tlx
+WorkingDirectory=/var/lib/thelinuxers-ssh
+ExecStart=/usr/local/bin/thelinuxers-ssh
+Environment=TLX_SSH_HOST=0.0.0.0
+Environment=TLX_SSH_PORT=23234
+Environment=TLX_SSH_HOSTKEY=/var/lib/thelinuxers-ssh/.ssh/id_ed25519
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/thelinuxers-ssh
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target

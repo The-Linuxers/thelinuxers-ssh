@@ -1,0 +1,6 @@
+.ssh/
+*.log
+/thelinuxers-ssh
+/bin/
+/dist/
+.DS_Store
